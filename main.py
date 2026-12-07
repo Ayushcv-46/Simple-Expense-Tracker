@@ -1,44 +1,56 @@
-expenses=[]
+def add_expenses(expenses):
+    amount=float(input("Enter the amount: "))
+    category=input("Enter Category: ")
+    description=input("enter the description: ")
+    date=input("Enter the date (YYYY-MM-DD): ")
 
-expense1={
- "id":1,
- "amount": 500,
- "category": "food",
- "description": "breakfast",
- "date": "12-03-2026"
-}
+    expense={
+        "id": len(expenses)+1,
+        "amount": amount,
+        "category": category,
+        "description": description,
+        "date": date
+    }
 
-expense2={
-    "id": 2,
-    "amount": 1000,
-    "category": "shoping",
-    "description":"phurchased 2 books",
-    "date":"14-03-2026"
-}
+    expenses.append(expense)
+    print("-------Expense added succesfully------")
 
-expense3={
-    "id":3,
-     "amount": 2000,
-     "category":"travel",
-     "description":"went to italy",
-     "date":"14-03-2026"
-}
-
-expenses.append(expense1)
-expenses.append(expense2)
-expenses.append(expense3)
-
-print("--------------Personal Expense tracker-------------")
-total =0
-for expense in expenses:
-     print(f"ID: {expense['id']}")
-     print(f"Amount: {expense['amount']}")
-     print(f"category: {expense['category']}")
-     print(f"Description: {expense['description']}")
-     print(f"date: {expense['date']}")
-     print(f"----------------------")
-     total=total+expense["amount"]
+def display_expenses(expenses):
+    if not expenses:
+        print("no expenses found")
+        return
+    total =0
+    for expense in expenses:
+        print(f"ID: {expense['id']}")
+        print(f"Amout: Rs. {expense['amount']:.2f}")
+        print(f"Category: {expense['category']}")
+        print(f"Description: {expense['description']}")
+        print(f"Date: {expense['date']}")
+        print("---------------------------------")
+        total = total+expense['amount']
+    print(f"Total expense: RS .{total:.2f}")
+    print(f"Number of expenses {len(expenses)}")
 
 
-print(f"total expenses: rs.{total}")
-print(f"Number of expense: {len(expenses)}")
+def main():
+    expenses=[]
+
+    while True:
+        print("-----Expense Tracker-------")
+        print("1. Add expenses")
+        print("2. show Expenses")
+        print("3. Exit")
+
+        user_input=input("enter your choice: ")
+        if user_input=="1":
+            add_expenses(expenses)
+
+        elif user_input=="2":
+            display_expenses(expenses)
+
+        elif user_input=="3":
+            print("goodBye!")
+            break
+        else:
+            print("invalid choice:☹️")
+main()
