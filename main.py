@@ -2,7 +2,7 @@ def add_expenses(expenses,exp_id):
     amount=float(input("Enter the amount: "))
     category=input("Enter Category: ")
     description=input("enter the description: ")
-    date=input("Enter the date (YYYY-MM-DD): ")
+    date=input("Enter the date (YYYY-MM-DD): ").strip()
 
     expense={
         "id": exp_id,
@@ -32,6 +32,8 @@ def display_expenses(expenses):
         total = total+expense['amount']
     print(f"Total expense: RS .{total:.2f}")
     print(f"Number of expenses {len(expenses)}")
+
+
 def delete_expense(expenses):
     if not expenses:
         print("There is no expenses to Delete")
@@ -47,6 +49,30 @@ def delete_expense(expenses):
     print("Expense ID did not found")
 
 
+def category_matching(expenses):
+    category=input("enter the category..").strip().lower()
+
+    matching_category=[
+        expense for expense in expenses
+        if expense['category'].strip().lower()==category
+    ]
+
+    print("matching result are...!!")
+    display_expenses(matching_category)
+
+
+def monthly_report(expenses):
+    month=input("enter the Month(YYYY-MM)").strip()
+
+    matching_date=[
+        expense for expense in expenses
+        if expense['date'].strip()[:7]==month
+    ]
+    print(f"-------Monthly_reportof {month} is: ")
+    display_expenses(matching_date)
+
+
+
 
 def main():
     expenses=[]
@@ -57,18 +83,27 @@ def main():
         print("1. Add expenses")
         print("2. show Expenses")
         print("3. delete Expenses")
-        print("4. Exit")
+        print("4. Serach By category")
+        print("5. Monthly report")
+        print("6. Exit")
 
-        user_input=input("enter your choice: ")
+        user_input=input("enter your choice: ").strip()
         if user_input=="1":
            exp_id= add_expenses(expenses,exp_id)
 
         elif user_input=="2":
             display_expenses(expenses)
+
         elif user_input=='3':
             delete_expense(expenses)
 
-        elif user_input=="4":
+        elif user_input=='4':
+             category_matching(expenses)
+
+        elif user_input=='5':
+             monthly_report(expenses)
+
+        elif user_input=="6":
             print("goodBye!")
             break
         else:
