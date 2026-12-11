@@ -1,3 +1,8 @@
+import json
+import os
+FILE_NAME="expenses.json"
+
+
 def add_expenses(expenses,exp_id):
     amount=float(input("Enter the amount: "))
     category=input("Enter Category: ")
@@ -71,12 +76,28 @@ def monthly_report(expenses):
     print(f"-------Monthly_reportof {month} is: ")
     display_expenses(matching_date)
 
+def save_expense(expenses,exp_id):
+    data={
+        "expenses":expenses,
+        "exp_id":exp_id
+    }
 
+    with open(FILE_NAME, "w",encoding="utf-8") as file:
+        json.dump(data,file,indent=4)
+
+def load_expenses():
+    if not os.path.exists(FILE_NAME):
+        return [],1
+
+    with open(FILE_NAME,"r",encoding="utf-8") as file:
+      data=  json.load(file)
+
+
+    return data["expenses"], data["exp_id"]
 
 
 def main():
-    expenses=[]
-    exp_id=1
+    expenses, exp_id = load_expenses()
 
     while True:
         print("-----Expense Tracker-------")
@@ -90,12 +111,14 @@ def main():
         user_input=input("enter your choice: ").strip()
         if user_input=="1":
            exp_id= add_expenses(expenses,exp_id)
+           save_expense(expenses,exp_id)
 
         elif user_input=="2":
             display_expenses(expenses)
 
         elif user_input=='3':
             delete_expense(expenses)
+            save_expense(expenses,exp_id)
 
         elif user_input=='4':
              category_matching(expenses)
